@@ -153,14 +153,14 @@ const page = (t) => {
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.desc}">
 <meta property="og:url" content="${URL_BASE}${t.path}">
-<meta property="og:image" content="${URL_BASE}img/og.png">
+<meta property="og:image" content="${URL_BASE}img/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff4a1c">
-<link rel="icon" href="${d}img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" href="${d}img/icon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
-<link rel="stylesheet" href="${d}style.css">
+<link rel="stylesheet" href="${d}style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#projetos">${t.skip}</a>
