@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ygor Alves, full stack developer</title>
+<meta name="description" content="Full stack developer with 4+ years of experience in Vue, Nuxt, Angular, TypeScript and Node.js. Projects, architecture and experience.">
+<link rel="canonical" href="https://ygor-santts.github.io/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://ygor-santts.github.io/">
+<link rel="alternate" hreflang="en" href="https://ygor-santts.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ygor Alves, full stack developer">
+<meta property="og:description" content="Full stack developer with 4+ years of experience in Vue, Nuxt, Angular, TypeScript and Node.js. Projects, architecture and experience.">
+<meta property="og:url" content="https://ygor-santts.github.io/en/">
+<meta property="og:image" content="https://ygor-santts.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#projetos">Skip to content</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><a href="../en/">Ygor Alves</a><nav><a href="#projetos" class="hide">Projects</a><a href="#experiencia" class="hide">Experience</a><a href="#contato">Contact</a><a href="../" hreflang="pt-BR">Português</a></nav></div>
+    <div class="open">
+      <div>
+        <h1>From the screen to the database.</h1>
+        <p class="lead">I’m Ygor Alves, a full stack developer in Uberlândia, Brazil. For over 4 years I’ve built products with Vue, Nuxt, Angular and TypeScript, and I bring the same care to the API, the database and the deploy.</p>
+        <div class="acts"><a class="btn full" href="#projetos">See projects</a><a class="btn" href="../resume-ygor-alves.pdf" download>Download resume</a></div>
+      </div>
+      <div class="stage">
+        <img class="desk" src="../img/ew-busca-d.webp" width="1600" height="1000" alt="Easy Work search screen on desktop, with filters and worker cards">
+        <img class="phone" src="../img/ew-home-m.webp" width="640" height="1385" alt="Easy Work home screen on a phone">
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="band" id="projetos">
+  <div class="wrap">
+    <div class="split"><h2>Easy Work: three applications, one product</h2><div><p>A marketplace connecting people who need a service with professionals nearby. I built the Vue 3 app, the admin panel and the API, in NestJS with MySQL.</p><p style="margin-top:14px">I published it all on a VPS with Docker, automatic HTTPS and daily backups. The project is offline today. The screens on this page are the code running locally, with sample data.</p></div></div>
+    <div class="trace">
+      <div class="bar"><h3>Follow a search through the system</h3><div class="who" role="group" aria-label="Who is searching"><button type="button" data-who="guest" aria-pressed="true">Visitor</button><button type="button" data-who="member" aria-pressed="false">Confirmed account</button></div></div>
+      <div class="steps" role="tablist" aria-label="Follow a search through the system"><button type="button" role="tab" id="tab0" aria-controls="pane0" aria-selected="false" tabindex="-1"><b>App</b><span>Vue 3 + Pinia</span></button><button type="button" role="tab" id="tab1" aria-controls="pane1" aria-selected="false" tabindex="-1"><b>API</b><span>NestJS</span></button><button type="button" role="tab" id="tab2" aria-controls="pane2" aria-selected="false" tabindex="-1"><b>Database</b><span>MySQL</span></button><button type="button" role="tab" id="tab3" aria-controls="pane3" aria-selected="true" tabindex="0"><b>Response</b><span>JSON</span></button></div>
+      <div class="pane" role="tabpanel" id="pane0" aria-labelledby="tab0" hidden><div><h3>Someone looks for an electrician</h3><p>The app uses the phone’s location and a radius of 10, 30 or 50 km. Without location permission, search still works by state and city.</p></div><pre tabindex="0"><code>const params = {
+  jobOccupationIds: [eletricista.id],
+  latitude, longitude,
+  radiusKm: 30,
+}
+
+results.value = await searchWorkers(params)</code></pre></div>
+      <div class="pane" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden><div><h3>The API checks who is asking</h3><p>The route accepts visitors but recognises signed-in users. This is where it decides whether the worker’s phone number may leave the server.</p></div><pre tabindex="0"><code>@Get('paginated')
+@UseGuards(OptionalJwtAuthGuard)
+search(@Query() dto, @Request() req) {
+  return this.view.get(
+    dto,
+    Boolean(req.user?.emailVerified),
+  )
+}</code></pre></div>
+      <div class="pane" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden><div><h3>The database finds nearby cities</h3><p>Distance is computed inside the query with the Haversine formula. Brazilian cities are preloaded with latitude and longitude.</p></div><pre tabindex="0"><code>SELECT id, 6371 * 2 * ASIN(SQRT(
+  POW(SIN(RADIANS(latitude - ?) / 2), 2) +
+  COS(RADIANS(?)) * COS(RADIANS(latitude)) *
+  POW(SIN(RADIANS(longitude - ?) / 2), 2)
+)) AS distance
+FROM city
+HAVING distance &lt;= ?
+ORDER BY distance</code></pre></div>
+      <div class="pane" role="tabpanel" id="pane3" aria-labelledby="tab3"><div><h3>Visitors don’t receive the phone number</h3><p>It never leaves the server. Hiding it only on screen would still expose it in the API response.</p></div><pre tabindex="0"><code>{
+  "data": [{
+    "name": "Marcos Exemplo",
+    "occupations": ["Eletricista"],
+    "cities": ["Uberlândia"],
+    "averageRating": 4.9
+  }],
+  "total": 1
+}</code></pre></div>
+    </div>
+    <p class="note">Code shortened from the project. The worker and phone number are made up.</p>
+    <dl class="facts"><div><dt>3</dt><dd>applications: app, admin and API</dd></div><div><dt>79</dt><dd>end-to-end tests on the API</dd></div><div><dt>2</dt><dd>app languages: Portuguese and English</dd></div><div><dt>7</dt><dd>days of backups kept on the server</dd></div></dl>
+    <div class="shots"><figure><img loading="lazy" src="../img/ew-admin-c.webp" width="1600" height="1000" alt="Easy Work admin panel with categories to review"><figcaption>Admin: trades suggested by workers reach clients only after review.</figcaption></figure><figure><img loading="lazy" src="../img/ew-admin-u.webp" width="1600" height="1000" alt="Account list in the Easy Work admin panel"><figcaption>Accounts: search by name, email or phone, with filters by account type.</figcaption></figure></div>
+  </div>
+</section>
+<section class="band fin">
+  <div class="wrap split">
+    <div><h2>Finanças: what you really spent</h2><p>A personal finance app that reads OFX, CSV and PDF bank statements. Money saved or moved between your own accounts doesn’t count as spending, and the month is summed up in one sentence.</p><ul><li><b>Imports that learn.</b> It suggests categories, skips what is already recorded and can be undone.</li><li><b>AI assistant.</b> It uses the Claude API to find mistakes and propose fixes. Nothing changes without your approval.</li><li><b>Safe updates.</b> It backs up, updates and rolls back on its own if something fails.</li></ul><p class="note">Node.js, JavaScript, SQLite, PWA, Electron and Docker. Sample amounts. The app is in Portuguese.</p><a class="btn" href="https://github.com/Ygor-Santts/gestao-financeira">View code on GitHub</a></div>
+    <img class="phone" src="../img/fin-m.webp" width="640" height="1385" alt="Finanças home screen with the monthly summary">
+  </div>
+</section>
+<section class="band" id="experiencia">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="jobs"><li><h3>Digiall.ai</h3><div><b>Front-end Developer</b><p class="when">Jan 2025 to Nov 2026</p></div><div><p>Led the modernization of a white-label education platform, gradually migrating a legacy Nuxt system to Vue 3. Wrote unit and end-to-end tests and resolved incidents and performance bottlenecks.</p><p class="tech">Vue 3, Nuxt, Pinia, TypeScript, Vitest, Cypress</p></div></li><li><h3>Hit Digital</h3><div><b>Mid-level Front-end Developer</b><p class="when">Apr 2024 to Feb 2026</p></div><div><p>For Movida, defined the front-end architecture of an enterprise platform in a monorepo and built its Design System. For Aviva Resorts, built the front end from day one.</p><p class="tech">Angular 17, NgRx, Nx, Storybook, Nuxt, Directus, Jest</p></div></li><li><h3>Udikar</h3><div><b>Full Stack Developer</b><p class="when">Jan 2023 to Mar 2024</p></div><div><p>Built hybrid apps and back-end features, including authentication and business rules, and maintained .NET, Java and Laravel systems. Promoted from junior to mid-level.</p><p class="tech">Ionic, Capacitor, Node.js, TypeScript, .NET, Java, PHP</p></div></li><li><h3>Kontrip Viagens</h3><div><b>Front-end Developer</b><p class="when">Aug to Dec 2022</p></div><div><p>Built customer sign-up with token validation and dashboards with charts and interactive tables.</p><p class="tech">Angular, TypeScript, PrimeNG, ApexCharts</p></div></li><li><h3>A&amp;L Informática</h3><div><b>Front-end Intern</b><p class="when">Jul to Sep 2021</p></div><div><p>Built responsive pages and maintained internal systems.</p><p class="tech">HTML, CSS, JavaScript, Git</p></div></li></ol>
+    <h3 style="margin-top:56px">Other projects online</h3>
+    <div class="small" style="margin-top:20px"><a href="https://clientes-placas.vercel.app"><h3>Clients and plates</h3><p>Registration and lookup by licence plate ending, with data stored in the browser. Vue 3, Vuetify and IndexedDB.</p></a><a href="https://ygor-santts.github.io/Personal/"><h3>Vue carousel</h3><p>A component with touch, drag, keyboard and autoplay. Vue 3, Nuxt and Tailwind.</p></a></div>
+  </div>
+</section>
+<section class="band stack">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <div class="cols"><div><h3>Front-end</h3><ul><li>Vue 3, Nuxt (SSR), Pinia</li><li>Angular, RxJS, NgRx</li><li>TypeScript, JavaScript</li><li>Tailwind CSS, SCSS</li><li>Ionic, Capacitor, PWA</li></ul></div><div><h3>Back end</h3><ul><li>Node.js, NestJS</li><li>REST APIs, JWT</li><li>MySQL</li><li>.NET, Java and Laravel (maintenance)</li><li>Directus</li></ul></div><div><h3>Architecture</h3><ul><li>Design System, Storybook</li><li>Nx monorepo</li><li>Micro-frontends</li><li>White-label</li><li>Atomic Design</li></ul></div><div><h3>Quality and delivery</h3><ul><li>Vitest, Jest</li><li>Cypress, Supertest</li><li>Docker, Caddy, Nginx</li><li>GitHub Actions, GitLab CI</li><li>Accessibility</li></ul></div></div>
+    <div class="edu"><div><h3>Associate Degree in Internet Systems</h3><p>Universidade Cruzeiro do Sul, in progress, expected in 2028. Before that, 8 semesters of Computer Science at IFTM (degree not completed).</p></div><div><h3>Languages</h3><p>Native Portuguese and intermediate English (B1/B2), used at work.</p></div></div>
+  </div>
+</section>
+</main>
+<footer class="band end" id="contato">
+  <div class="wrap">
+    <h2>Let’s talk?</h2><p>I’m open to remote front-end and full stack roles.</p>
+    <a class="mail" href="mailto:ygorpb2@gmail.com">ygorpb2@gmail.com</a>
+    <div class="foot"><a href="https://www.linkedin.com/in/ygor-alves-ferreira">LinkedIn</a><a href="https://github.com/Ygor-Santts">GitHub</a><a href="../resume-ygor-alves.pdf" download>Download resume</a><a href="https://github.com/Ygor-Santts/ygor-santts.github.io">This site’s code</a></div>
+  </div>
+</footer>
+<script type="application/json" id="res">{"guest":["Visitors don’t receive the phone number","It never leaves the server. Hiding it only on screen would still expose it in the API response.","{\n  \"data\": [{\n    \"name\": \"Marcos Exemplo\",\n    \"occupations\": [\"Eletricista\"],\n    \"cities\": [\"Uberlândia\"],\n    \"averageRating\": 4.9\n  }],\n  \"total\": 1\n}"],"member":["With a confirmed email, contact details appear","Requiring confirmation keeps throwaway accounts from collecting phone numbers.","{\n  \"data\": [{\n    \"name\": \"Marcos Exemplo\",\n    \"occupations\": [\"Eletricista\"],\n    \"cities\": [\"Uberlândia\"],\n    \u003cmark>\"phone\": \"34 95550-0100\"\u003c/mark>,\n    \"averageRating\": 4.9\n  }],\n  \"total\": 1\n}"]}</script>
+<script src="../app.js"></script>
+</body>
+</html>
